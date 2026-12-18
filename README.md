@@ -87,10 +87,10 @@ node scripts/build-subs.mjs
 ### 黄果（不经过宿主）
 
 ```bash
-curl -s "https://huangguoai.com/api/videos?page=1" | head -c 300
-curl -s "https://huangguoai.com/api/videos/12" | head -c 300
+curl -s "https://huangguo.com/api/videos?page=1" | head -c 300
+curl -s "https://huangguo.com/api/videos/12" | head -c 300
 curl -s -X POST -H "Content-Type: application/json" -d "{}" \
-  "https://huangguoai.com/api/videos/12/episodes/1/playback"
+  "https://huangguo.com/api/videos/12/episodes/1/playback"
 ```
 
 成功时播放接口返回 `data.streams.main`（HLS）以及可选的 `hevc` / `preview`。请求体里不要带 `id` / `ep`。

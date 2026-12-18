@@ -7,9 +7,9 @@ export const meta = {
   author: 'community',
   kind: 'source',
   mature: true,
-  linkDomains: ['huangguoai.com', 'www.huangguoai.com', 'huangguoai.ai'],
+  linkDomains: ['huangguo.com', 'www.huangguo.com'],
   defaultHeaders: {
-    Referer: 'https://huangguoai.com/',
+    Referer: 'https://huangguo.com/',
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
   },
   timeouts: { read: 20, playback: 30 },
@@ -18,7 +18,7 @@ export const meta = {
   ],
 };
 
-const FALLBACK_ORIGIN = 'https://huangguoai.com';
+const FALLBACK_ORIGIN = 'https://huangguo.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const COVER_KEY_B64 = 'ZjVkOTY1ZGY3NTMzNjI3MA==';
 const COVER_IV_B64 = 'OTdiNjAzOTRhYmMyZmJlMQ==';
@@ -592,8 +592,8 @@ export default function (hg) {
         const raw = String(params.url || '');
         let u;
         try { u = new URL(raw); } catch (_) { return null; }
-        const host = u.hostname.replace(/^www\./, '');
-        if (host !== 'huangguoai.com' && host !== 'huangguoai.ai') return null;
+        const host = u.hostname.toLowerCase();
+        if (host !== 'huangguo.com' && host !== 'www.huangguo.com') return null;
         const path = u.pathname;
         let m = path.match(/\/(?:detail|video|play)\/(\d+)/);
         if (!m) m = path.match(/\/(\d+)\/?$/);
